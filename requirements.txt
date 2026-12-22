@@ -1,0 +1,27 @@
+# Phase 2: Flask Backend & Authentication
+Flask>=3.0.0
+Werkzeug>=3.0.0
+python-dotenv>=1.0.0
+
+# Phase 3: Supabase Database Integration
+supabase>=2.4.0
+
+# Phase 4: Face Recognition
+numpy>=1.26.0
+pillow>=10.0.0
+opencv-python>=4.9.0
+facenet-pytorch>=2.6.0
+# Optional InsightFace ArcFace alternative:
+# insightface>=0.7.3
+# onnxruntime>=1.17.0
+
+# Phase 5: Voice Biometrics (SpeechBrain ECAPA-TDNN + Audio DSP)
+speechbrain>=1.0.0
+torch>=2.1.0
+torchaudio>=2.1.0
+librosa>=0.10.2
+soundfile>=0.12.1
+scipy>=1.11.0
+
+# Testing
+pytest>=8.0.0

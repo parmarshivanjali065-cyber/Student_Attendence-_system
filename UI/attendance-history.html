@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance History — SnapClass</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <img src="/static/images/snapclass-logo.svg" alt="SnapClass Logo" />
+        <span>Snap<span class="brand-accent">Class</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/student-dashboard" class="nav-link">Student Portal</a></li>
+          <li><a href="/admin-dashboard" class="nav-link">Admin Portal</a></li>
+          <li><a href="/attendance-history" class="nav-link">History</a></li>
+          <li><a href="/attendance-reports" class="nav-link">Reports</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/attendance-reports" class="btn btn-primary btn-sm">Generate Report</a>
+        <button type="button" class="btn btn-outline btn-sm" data-logout-btn>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container fade-in">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-blue">Audit Log</span>
+          <h1 class="page-title" style="margin-top: 0.45rem;">Attendance History</h1>
+          <p class="page-desc">Filter past attendance logs by date range, subject, status, and verification method.</p>
+        </div>
+        <a href="/student-dashboard" class="btn btn-outline" data-dashboard-link>Back to Dashboard</a>
+      </div>
+
+      <section class="card">
+        <div class="table-toolbar">
+          <div class="filter-row">
+            <input type="search" id="historySearch" class="form-control" style="width: 220px;" placeholder="Search student or roll no..." />
+            <input type="date" id="historyFromDate" class="form-control" style="width: auto;" aria-label="From date" />
+            <input type="date" id="historyToDate" class="form-control" style="width: auto;" aria-label="To date" />
+            <select id="historyMethod" class="form-control" style="width: auto;" aria-label="Verification method">
+              <option value="">All Methods</option>
+              <option value="face">Face Recognition</option>
+              <option value="voice">Voice Biometric</option>
+              <option value="manual">Manual</option>
+            </select>
+            <select id="historyStatus" class="form-control" style="width: auto;" aria-label="Attendance status">
+              <option value="">All Statuses</option>
+              <option value="present">Present</option>
+              <option value="late">Late</option>
+              <option value="absent">Absent</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button type="button" class="btn btn-soft btn-sm" id="applyHistoryFilters">Apply Filters</button>
+            <button type="button" class="btn btn-outline btn-sm" id="exportHistoryCsvBtn">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Roll Number</th>
+                <th>Student Name</th>
+                <th>Class</th>
+                <th>Method</th>
+                <th>Confidence</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr>
+                <td colspan="8">
+                  <div class="empty-state">
+                    <p class="empty-state-title">No Attendance History Loaded</p>
+                    <p class="card-subtitle">
+                      Real attendance records will appear here once Supabase queries are connected in Phases 3 &amp; 6.
+                    </p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>SnapClass</strong> — Attendance History</span>
+      <span>Verified Biometric Audit Trail</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

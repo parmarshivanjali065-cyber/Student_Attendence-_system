@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — SnapClass</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <img src="/static/images/snapclass-logo.svg" alt="SnapClass Logo" />
+        <span>Snap<span class="brand-accent">Class</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/admin-dashboard" class="nav-link">Admin Portal</a></li>
+          <li><a href="/student-dashboard" class="nav-link">Student Portal</a></li>
+          <li><a href="/attendance-history" class="nav-link">History</a></li>
+          <li><a href="/attendance-reports" class="nav-link">Monthly Reports</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" data-logout-btn>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container fade-in">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-purple">Admin &amp; Faculty Console</span>
+          <h1 class="page-title" style="margin-top: 0.45rem;">Attendance Management Overview</h1>
+          <p class="page-desc">Monitor daily attendance, manage students &amp; classes, and generate monthly reports.</p>
+        </div>
+
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline" data-open-modal="manualAttendanceModal">+ Mark Attendance</button>
+          <button type="button" class="btn btn-outline" data-open-modal="addClassModal">+ Add Class</button>
+          <button type="button" class="btn btn-soft" id="adminExportDailyCsvBtn">Export Daily CSV</button>
+          <a href="/attendance-reports" class="btn btn-primary">Monthly Reports</a>
+        </div>
+      </div>
+
+      <!-- Admin KPI Cards -->
+      <section class="grid grid-4" aria-label="Institution attendance metrics">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Registered Students</div>
+            <div class="kpi-value" id="adminTotalStudents">--</div>
+            <div class="kpi-note">Active profiles in DB</div>
+          </div>
+          <div class="kpi-icon blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Present Today</div>
+            <div class="kpi-value" id="adminPresentCount">--</div>
+            <div class="kpi-note" id="adminLateNote">Face + Voice verified</div>
+          </div>
+          <div class="kpi-icon success">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Absent Today</div>
+            <div class="kpi-value" id="adminAbsentCount">--</div>
+            <div class="kpi-note">Pending or absent</div>
+          </div>
+          <div class="kpi-icon danger">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="15" y1="9" x2="9" y2="15"></line>
+              <line x1="9" y1="9" x2="15" y2="15"></line>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Attendance Rate</div>
+            <div class="kpi-value" id="adminAttendanceRate">--%</div>
+            <div class="kpi-note">Overall average</div>
+          </div>
+          <div class="kpi-icon purple">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Daily Attendance Records -->
+      <section class="card" style="margin-top: 1.5rem;">
+        <div class="table-toolbar">
+          <div>
+            <h2 class="card-title">Attendance Management &amp; Daily Records</h2>
+            <p class="card-subtitle">Search by student name or roll number and filter by date, method, or status.</p>
+          </div>
+          <div class="filter-row">
+            <input
+              type="search"
+              id="adminStudentSearch"
+              class="form-control"
+              style="width: 220px;"
+              placeholder="Search name or roll number..."
+              aria-label="Search by student name or roll number"
+            />
+            <input type="date" id="adminDateFilter" class="form-control" style="width: auto;" aria-label="Filter by date" />
+            <select id="adminMethodFilter" class="form-control" style="width: auto;" aria-label="Filter by method">
+              <option value="">All Methods</option>
+              <option value="face">Face Recognition</option>
+              <option value="voice">Voice Biometric</option>
+              <option value="manual">Manual</option>
+            </select>
+            <select id="adminStatusFilter" class="form-control" style="width: auto;" aria-label="Filter by status">
+              <option value="">All Statuses</option>
+              <option value="present">Present</option>
+              <option value="late">Late</option>
+              <option value="absent">Absent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Roll Number</th>
+                <th>Student Name</th>
+                <th>Class / Subject</th>
+                <th>Date &amp; Time</th>
+                <th>Method</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminDailyRecordsBody">
+              <tr>
+                <td colspan="6">
+                  <div class="empty-state">
+                    <p class="empty-state-title">No Daily Attendance Records Yet</p>
+                    <p class="card-subtitle">
+                      Connect Supabase PostgreSQL in Phase 3 and Attendance endpoints in Phase 6 to load real-time daily records.
+                    </p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Student Management & Monthly Summary -->
+      <section class="grid grid-2" style="margin-top: 1.5rem;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Student Management</h2>
+              <p class="card-subtitle">Manage enrolled students and biometric profile status.</p>
+            </div>
+            <a href="/register" class="btn btn-soft btn-sm">+ Register Student</a>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Roll No.</th>
+                  <th>Name</th>
+                  <th>Face Profile</th>
+                  <th>Voice Profile</th>
+                  <th>Department</th>
+                </tr>
+              </thead>
+              <tbody id="adminStudentsBody">
+                <tr>
+                  <td colspan="5">
+                    <div class="empty-state">
+                      <p class="empty-state-title">Awaiting Student Directory</p>
+                      <p class="card-subtitle">Registered students will appear here.</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Monthly Attendance Reports</h2>
+              <p class="card-subtitle">Generate department and student-wise monthly summaries.</p>
+            </div>
+            <a href="/attendance-reports" class="btn btn-purple btn-sm">Open Report Builder</a>
+          </div>
+          <div class="alert alert-purple">
+            <span>Monthly summaries aggregate verified Face and Voice attendance records without duplicating daily entries.</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <a href="/attendance-reports" class="btn btn-outline">View Monthly Attendance Breakdown</a>
+            <a href="/attendance-history" class="btn btn-outline">Inspect Full Audit History</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Manual Attendance Marking Modal -->
+  <div class="modal-backdrop hidden" id="manualAttendanceModal" role="dialog" aria-modal="true" aria-labelledby="manualAttTitle">
+    <div class="modal-panel">
+      <div class="card-header">
+        <h2 class="card-title" id="manualAttTitle">Mark / Update Student Attendance</h2>
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal>Close</button>
+      </div>
+      <div id="manualAttendanceFeedback" class="alert hidden" role="alert"></div>
+      <form id="manualAttendanceForm" action="/api/attendance/manual" method="POST">
+        <div class="form-group">
+          <label class="form-label" for="manualRollNumber">Student Roll Number or ID</label>
+          <input type="text" id="manualRollNumber" name="roll_number" class="form-control" placeholder="e.g., CS2026-042" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="manualClassSelect">Class / Subject</label>
+          <select id="manualClassSelect" name="class_id" class="form-control" data-classes-select required>
+            <option value="">-- Select Class --</option>
+          </select>
+        </div>
+        <div class="grid grid-2" style="gap: 0.85rem;">
+          <div class="form-group">
+            <label class="form-label" for="manualDate">Date</label>
+            <input type="date" id="manualDate" name="attendance_date" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="manualStatus">Status</label>
+            <select id="manualStatus" name="status" class="form-control" required>
+              <option value="present">Present</option>
+              <option value="late">Late</option>
+              <option value="absent">Absent</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; cursor: pointer;">
+            <input type="checkbox" id="manualAllowUpdate" name="allow_update" value="true" />
+            <span>Update existing record if already marked for this date</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Save Attendance Record</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Class Modal -->
+  <div class="modal-backdrop hidden" id="addClassModal" role="dialog" aria-modal="true" aria-labelledby="addClassTitle">
+    <div class="modal-panel">
+      <div class="card-header">
+        <h2 class="card-title" id="addClassTitle">Create New Class / Subject</h2>
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal>Close</button>
+      </div>
+      <div id="formFeedback" class="alert hidden" role="alert"></div>
+      <form id="addClassForm" action="/api/classes" method="POST">
+        <div class="form-group">
+          <label class="form-label" for="classCode">Course Code</label>
+          <input type="text" id="classCode" name="course_code" class="form-control" placeholder="e.g., CS501" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="className">Class Name</label>
+          <input type="text" id="className" name="class_name" class="form-control" placeholder="e.g., Artificial Intelligence" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="classDept">Department / Section</label>
+          <input type="text" id="classDept" name="department" class="form-control" placeholder="e.g., CSE - Section A" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Save Class</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>SnapClass</strong> — Admin Console</span>
+      <span>Live queries &amp; CSV exports enabled in Phases 3 &amp; 6</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

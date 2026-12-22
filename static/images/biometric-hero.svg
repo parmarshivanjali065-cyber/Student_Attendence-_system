@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="bgGlow" x1="40" y1="20" x2="440" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DBEAFE" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#EDE9FE" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#EFF6FF" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+  </defs>
+  <rect x="20" y="20" width="440" height="320" rx="28" fill="url(#bgGlow)" />
+  <circle cx="90" cy="80" r="46" fill="#BFDBFE" fill-opacity="0.45" />
+  <circle cx="395" cy="275" r="56" fill="#DDD6FE" fill-opacity="0.55" />
+
+  <!-- Face scan card -->
+  <rect x="58" y="64" width="176" height="224" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2" />
+  <rect x="78" y="86" width="136" height="122" rx="14" fill="#EFF6FF" />
+  <path d="M96 116V104C96 101.791 97.7909 100 100 100H112" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
+  <path d="M196 116V104C196 101.791 194.209 100 192 100H180" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
+  <path d="M96 176V188C96 190.209 97.7909 192 100 192H112" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
+  <path d="M196 176V188C196 190.209 194.209 192 192 192H180" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
+  <circle cx="146" cy="136" r="18" fill="#93C5FD" />
+  <path d="M119 180C124.5 166.5 134.5 160 146 160C157.5 160 167.5 166.5 173 180" stroke="#2563EB" stroke-width="4" stroke-linecap="round" />
+  <line x1="88" y1="147" x2="204" y2="147" stroke="#7C3AED" stroke-width="2" stroke-dasharray="5 5" />
+  <rect x="78" y="224" width="92" height="10" rx="5" fill="#DBEAFE" />
+  <rect x="78" y="244" width="136" height="24" rx="12" fill="url(#cardGrad)" />
+  <text x="146" y="260" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Face ID Check</text>
+
+  <!-- Voice biometric card -->
+  <rect x="252" y="92" width="176" height="212" rx="20" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2" />
+  <rect x="272" y="114" width="136" height="96" rx="14" fill="#F5F3FF" />
+  <!-- Soundwave bars -->
+  <rect x="292" y="152" width="8" height="20" rx="4" fill="#A78BFA" />
+  <rect x="308" y="138" width="8" height="48" rx="4" fill="#7C3AED" />
+  <rect x="324" y="128" width="8" height="68" rx="4" fill="#2563EB" />
+  <rect x="340" y="136" width="8" height="52" rx="4" fill="#6366F1" />
+  <rect x="356" y="144" width="8" height="36" rx="4" fill="#8B5CF6" />
+  <rect x="372" y="150" width="8" height="24" rx="4" fill="#A78BFA" />
+  <rect x="272" y="226" width="104" height="10" rx="5" fill="#EDE9FE" />
+  <rect x="272" y="246" width="136" height="24" rx="12" fill="#7C3AED" />
+  <text x="340" y="262" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Voiceprint Check</text>
+</svg>

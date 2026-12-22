@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — SnapClass</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <img src="/static/images/snapclass-logo.svg" alt="SnapClass Logo" />
+        <span>Snap<span class="brand-accent">Class</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/student-dashboard" class="nav-link">Student Portal</a></li>
+          <li><a href="/admin-dashboard" class="nav-link">Admin Portal</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="/register" class="btn btn-primary btn-sm">Create Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card fade-in">
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <span class="badge badge-blue">Secure Portal Access</span>
+        <h1 class="page-title" style="margin-top: 0.6rem; font-size: 1.65rem;">Welcome Back</h1>
+        <p class="card-subtitle">Sign in to access your SnapClass attendance dashboard.</p>
+      </div>
+
+      <div class="role-tabs" role="tablist" aria-label="Account role">
+        <button type="button" class="role-tab active" data-role-tab="student" role="tab" aria-selected="true">
+          Student
+        </button>
+        <button type="button" class="role-tab" data-role-tab="admin" role="tab" aria-selected="false">
+          Admin / Faculty
+        </button>
+      </div>
+
+      <div id="formFeedback" class="alert hidden" role="alert"></div>
+
+      <form id="loginForm" action="/api/auth/login" method="POST">
+        <input type="hidden" id="selectedRole" name="role" value="student" />
+
+        <div class="form-group">
+          <label class="form-label" id="loginIdentifierLabel" for="loginIdentifier">Email or Roll Number</label>
+          <input
+            type="text"
+            id="loginIdentifier"
+            name="identifier"
+            class="form-control"
+            placeholder="e.g., student@college.edu or CS2026-042"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <div class="input-with-action">
+            <input
+              type="password"
+              id="loginPassword"
+              name="password"
+              class="form-control"
+              placeholder="Enter your password"
+              minlength="6"
+              required
+            />
+            <button type="button" class="input-action-btn" data-toggle-password="loginPassword">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+          Sign In to SnapClass
+        </button>
+      </form>
+
+      <p class="card-subtitle" style="text-align: center; margin-top: 1.25rem;">
+        New student?
+        <a href="/register" style="color: var(--blue-600); font-weight: 600;">Register here</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>SnapClass</strong> — Secure Biometric Attendance</span>
+      <span>Password hashing &amp; session auth powered by Flask</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

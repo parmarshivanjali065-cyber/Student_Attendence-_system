@@ -1,0 +1,19 @@
+# Environment & secrets
+.env
+*.env.local
+
+# Python & Flask
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+instance/
+*.sqlite3
+*.db
+
+# Test & build artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+pretrained_models/

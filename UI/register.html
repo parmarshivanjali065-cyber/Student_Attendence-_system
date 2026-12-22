@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — SnapClass</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <img src="/static/images/snapclass-logo.svg" alt="SnapClass Logo" />
+        <span>Snap<span class="brand-accent">Class</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/student-dashboard" class="nav-link">Student Portal</a></li>
+          <li><a href="/admin-dashboard" class="nav-link">Admin Portal</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="/login" class="btn btn-outline btn-sm">Log In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card fade-in" style="max-width: 520px;">
+      <div style="text-align: center; margin-bottom: 1.35rem;">
+        <span class="badge badge-purple">Account Registration</span>
+        <h1 class="page-title" style="margin-top: 0.6rem; font-size: 1.65rem;">Create Your Account</h1>
+        <p class="card-subtitle">Register first, then enroll your Face or Voice biometric profile.</p>
+      </div>
+
+      <div class="role-tabs" role="tablist" aria-label="Registration role">
+        <button type="button" class="role-tab active" data-role-tab="student" role="tab" aria-selected="true">
+          Student
+        </button>
+        <button type="button" class="role-tab" data-role-tab="admin" role="tab" aria-selected="false">
+          Admin
+        </button>
+      </div>
+
+      <div id="formFeedback" class="alert hidden" role="alert"></div>
+
+      <form id="registerForm" action="/api/auth/register" method="POST">
+        <input type="hidden" id="selectedRole" name="role" value="student" />
+
+        <div class="form-group">
+          <label class="form-label" for="regName">Full Name</label>
+          <input type="text" id="regName" name="full_name" class="form-control" placeholder="e.g., Aarav Sharma" required />
+        </div>
+
+        <div class="grid grid-2" style="gap: 0.85rem;">
+          <div class="form-group" id="rollNumberGroup">
+            <label class="form-label" for="regRoll">Roll Number</label>
+            <input type="text" id="regRoll" name="roll_number" class="form-control" placeholder="e.g., CS2026-042" />
+          </div>
+
+          <div class="form-group" id="departmentGroup">
+            <label class="form-label" for="regDept">Department / Batch</label>
+            <input type="text" id="regDept" name="department" class="form-control" placeholder="e.g., B.Tech CSE - Sem 5" />
+          </div>
+        </div>
+
+        <div class="form-group hidden" id="adminInviteGroup">
+          <label class="form-label" for="adminInviteCode">Admin Invite Code</label>
+          <input
+            type="password"
+            id="adminInviteCode"
+            name="admin_invite_code"
+            class="form-control"
+            placeholder="Server ADMIN_INVITE_CODE"
+          />
+          <span class="form-hint">Required to authorize new Admin / Faculty accounts.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regEmail">College Email</label>
+          <input type="email" id="regEmail" name="email" class="form-control" placeholder="name@college.edu" required />
+        </div>
+
+        <div class="grid grid-2" style="gap: 0.85rem;">
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Password</label>
+            <div class="input-with-action">
+              <input type="password" id="regPassword" name="password" class="form-control" minlength="8" required />
+              <button type="button" class="input-action-btn" data-toggle-password="regPassword">Show</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regConfirm">Confirm Password</label>
+            <div class="input-with-action">
+              <input type="password" id="regConfirm" name="confirm_password" class="form-control" minlength="8" required />
+              <button type="button" class="input-action-btn" data-toggle-password="regConfirm">Show</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-info" style="margin-top: 0.25rem;">
+          <span>Passwords are stored as cryptographic hashes on the backend — never in plain text.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Register Account</button>
+      </form>
+
+      <p class="card-subtitle" style="text-align: center; margin-top: 1.25rem;">
+        Already registered?
+        <a href="/login" style="color: var(--blue-600); font-weight: 600;">Log in</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>SnapClass</strong> — Student &amp; Faculty Onboarding</span>
+      <span>Supabase PostgreSQL storage wired in Phase 3</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

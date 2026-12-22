@@ -1,0 +1,1 @@
+"""SnapClass core modules package."""

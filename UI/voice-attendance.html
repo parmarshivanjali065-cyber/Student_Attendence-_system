@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Attendance — SnapClass</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <img src="/static/images/snapclass-logo.svg" alt="SnapClass Logo" />
+        <span>Snap<span class="brand-accent">Class</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/student-dashboard" class="nav-link">Student Portal</a></li>
+          <li><a href="/face-attendance" class="nav-link">Face Attendance</a></li>
+          <li><a href="/voice-attendance" class="nav-link">Voice Attendance</a></li>
+          <li><a href="/attendance-history" class="nav-link">History</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/face-attendance" class="btn btn-soft btn-sm">Switch to Face</a>
+        <button type="button" class="btn btn-outline btn-sm" data-logout-btn>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container fade-in">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-purple">Independent Method 2 · SpeechBrain ECAPA-TDNN</span>
+          <h1 class="page-title" style="margin-top: 0.45rem;">Voice Biometric Attendance</h1>
+          <p class="page-desc">
+            Verify speaker identity using SpeechBrain ECAPA-TDNN speaker embeddings and randomized anti-replay spoken challenges.
+          </p>
+        </div>
+        <a href="/student-dashboard" class="btn btn-outline">Back to Dashboard</a>
+      </div>
+
+      <div id="voiceStatusAlert" class="alert alert-purple">
+        <span>Read the randomized challenge phrase below and click <strong>Record Voice Sample</strong>.</span>
+      </div>
+
+      <div class="grid grid-2">
+        <!-- Microphone & Waveform Capture -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Live Microphone Capture</h2>
+            <span class="badge badge-blue" id="recordingTimer">00:00</span>
+          </div>
+
+          <div class="voice-stage">
+            <canvas id="voiceWaveform" class="waveform-canvas" width="520" height="130"></canvas>
+            <p style="font-size: 0.84rem; color: #cbd5e1; margin-top: 0.75rem;">
+              Real-time audio waveform monitor · Captures raw speaker voice acoustics for ECAPA-TDNN verification.
+            </p>
+          </div>
+
+          <!-- Anti-Replay Challenge Prompt -->
+          <div class="challenge-box">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <span class="badge badge-purple">Randomized Spoken Challenge (Anti-Replay)</span>
+              <button type="button" id="newChallengeBtn" class="btn btn-outline btn-sm">New Phrase</button>
+            </div>
+            <div class="challenge-phrase" id="challengePhrase">
+              "SnapClass verify delta prism 482"
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.7rem;">
+            <button type="button" id="recordVoiceBtn" class="btn btn-purple">Record Voice Sample</button>
+            <button type="button" id="stopVoiceBtn" class="btn btn-danger-outline" disabled>Stop Recording</button>
+          </div>
+
+          <audio id="voicePlayback" controls class="hidden" style="width: 100%; margin-top: 1rem;"></audio>
+        </section>
+
+        <!-- Speaker Verification & Sample Registration -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Speaker Verification &amp; Enrollment</h2>
+            <span class="badge badge-purple">ECAPA-TDNN</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="voiceClassSelect">Select Class / Subject</label>
+            <select id="voiceClassSelect" class="form-control" data-classes-select>
+              <option value="">-- Select Class Session --</option>
+            </select>
+            <span class="form-hint">Loaded from registered classes in the database.</span>
+          </div>
+
+          <div class="alert alert-info">
+            <span>
+              <strong>Speaker Verification vs. Speech-to-Text:</strong>
+              SnapClass compares your acoustic speaker embedding (voiceprint) against your enrolled voice samples, paired with randomized challenges to deter pre-recorded playback.
+            </span>
+          </div>
+
+          <!-- Multi-sample enrollment progress indicator -->
+          <div style="padding: 0.9rem; background: var(--slate-50); border-radius: 10px; border: 1px solid var(--slate-200); margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600;">
+              <span>Voice Enrollment Samples</span>
+              <span id="voiceSampleCount">0 / 3 Recorded</span>
+            </div>
+            <div class="progress-track" style="margin-top: 0.5rem;">
+              <div class="progress-fill" id="voiceEnrollProgress" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <label style="display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.86rem; color: var(--slate-600); cursor: pointer; margin-bottom: 0.85rem;">
+            <input type="checkbox" id="voiceConsentCheck" checked style="margin-top: 0.2rem;" />
+            <span>I consent to SnapClass storing my protected speaker voiceprint embedding solely for attendance verification.</span>
+          </label>
+
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <button type="button" id="verifyVoiceBtn" class="btn btn-purple btn-lg" disabled>
+              Verify &amp; Mark Voice Attendance
+            </button>
+            <button type="button" id="enrollVoiceBtn" class="btn btn-soft" disabled>
+              Register Voice Sample
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>SnapClass</strong> — Voice Biometric Module</span>
+      <span>Independent of Face Recognition</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/voice-ui.js"></script>
+</body>
+</html>

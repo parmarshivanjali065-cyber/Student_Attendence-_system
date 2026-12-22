@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="snapGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="55%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="20" y1="20" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DDD6FE" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#snapGrad)" />
+  <!-- Viewfinder corners -->
+  <path d="M18 24V19C18 17.8954 18.8954 17 20 17H25" stroke="url(#accentGrad)" stroke-width="2.8" stroke-linecap="round" />
+  <path d="M46 24V19C46 17.8954 45.1046 17 44 17H39" stroke="url(#accentGrad)" stroke-width="2.8" stroke-linecap="round" />
+  <path d="M18 40V45C18 46.1046 18.8954 47 20 47H25" stroke="url(#accentGrad)" stroke-width="2.8" stroke-linecap="round" />
+  <path d="M46 40V45C46 46.1046 45.1046 47 44 47H39" stroke="url(#accentGrad)" stroke-width="2.8" stroke-linecap="round" />
+  <!-- Biometric face + voice wave core -->
+  <circle cx="32" cy="27" r="5" fill="#FFFFFF" />
+  <path d="M23.5 40.5C25.2 36.5 28.4 34.8 32 34.8C35.6 34.8 38.8 36.5 40.5 40.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" />
+  <path d="M13 30V34M51 28V36" stroke="#C4B5FD" stroke-width="2.4" stroke-linecap="round" />
+</svg>
